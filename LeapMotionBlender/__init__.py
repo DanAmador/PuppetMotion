@@ -29,13 +29,13 @@ from bpy.types import AddonPreferences
 from .general_helpers import register_with_extras, unregister_with_extras
 
 from . import communicator
-from .Operators import ForceStart, RecordMovement
+from .Operators import ForceStart, RecordMovement, CopyServerAddress
 from .UI import HandSelect, TrackSettings, SettingsPanel, MainLeapPanel
 from .bone_mover import move_bones
 
 classes = (SettingsPanel, ForceStart,
             MainLeapPanel, HandSelect,
-            TrackSettings, RecordMovement)
+            TrackSettings, RecordMovement, CopyServerAddress)
 
 def register():
     register_with_extras(classes)
