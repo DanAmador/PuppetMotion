@@ -67,16 +67,18 @@ class RecordProperties(RegisterMixin, PropertyGroup):
     )
 
     record_rate : IntProperty(
-        name="Record rate",
-        description="How many movement samples must be taken before inserting a keyframe?",
-        default = 12,
-        soft_max = 60,
-        soft_min = 12
+        name="Record Rate (%)",
+        description="Percentage of the framerate at which keyframes should be inserted (100% inserts a keyframe every frame)",
+        default = 50,
+        min = 1,
+        max = 100,
+        soft_max = 100,
+        soft_min = 1
     )
 
     frame_counter : IntProperty(
         name="Frame counter",
-        description="Internal counter used to insert frames at every record_rate",
+        description="Internal counter used to insert frames at the configured record rate",
         default = 1,
         soft_min = 1
     )
