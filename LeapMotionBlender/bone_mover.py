@@ -4,10 +4,19 @@ import mathutils
 from .Properties import Leap2BoneProperty
 from .communicator import message_queue as mq
 from math import radians
+
+def get_record_interval(props):
+    """Number of samples between keyframes for the configured record rate."""
+    framerate = max(1, props.framerate)
+    record_rate = min(max(props.record_rate, 1), 100)
+    keyframes_per_second = framerate * record_rate / 100
+    return max(1, int(round(framerate / keyframes_per_second)))
+
 def move_bones():
     props = bpy.context.scene.RecordProperties
     bones_in_group = Leap2BoneProperty.get_bones_in_selected_group()
     axes = ("X", "Y", "Z")
+    record_interval = get_record_interval(props)
     while not mq.empty():
             actions = mq.get()
             for bone in bones_in_group:
@@ -33,7 +42,7 @@ def move_bones():
 
                 
                 if props.recording:
-                    if props.frame_counter % props.record_rate == 0 and props.frame_counter != 0:
+                    if props.frame_counter % record_interval == 0 and props.frame_counter != 0:
                         if leap.rot_pos[1]:
                             bone.keyframe_insert(data_path="location",frame=props.frame_counter + props.start_frame)
                         if leap.rot_pos[0]:
