@@ -1,7 +1,7 @@
 import bpy
 from .leap_panel_base import LeapPanel
 from ...Properties import BoneSelectProperty, Leap2BoneProperty
-from ...Operators import RecordMovement
+from ...Operators import RecordMovement, CopyServerAddress
 from ... import communicator 
 
 class MainLeapPanel(LeapPanel):
@@ -18,7 +18,7 @@ class MainLeapPanel(LeapPanel):
             props =  context.scene.RecordProperties
             layout.prop(bone_select, "bone_group_enum")
             col = layout.column()
-            col.label(text="Running at port: {}".format(communicator.server_port))
+            col.operator(CopyServerAddress.bl_idname, text="Running at port: {}".format(communicator.server_port))
             row = col.row()
             frame_col = row.column()
             frame_col.prop(props, "framerate")
